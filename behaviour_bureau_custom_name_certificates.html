@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#ff5da2" />
+<title>The Behaviour Bureau — Your personality is under investigation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap');
+:root{--ink:#20152d;--pink:#ff5da2;--lime:#d8ff55;--blue:#79d9ff;--purple:#a78bfa;--paper:#fff9ef;--muted:#756b7e;--line:#20152d;--shadow:5px 5px 0 var(--ink)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}body{margin:0;background-color:#f7eaff;background-image:radial-gradient(#c9a9ef 1px,transparent 1px);background-size:18px 18px;color:var(--ink);font-family:'Space Grotesk',sans-serif}
+button,a{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:0 22px}
+.topbar{background:var(--ink);color:white;font:12px 'DM Mono',monospace;padding:9px 0;letter-spacing:.08em;text-align:center}
+header{padding:22px 0}.nav{display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:800 22px Syne,sans-serif;letter-spacing:-1px;text-decoration:none;color:var(--ink)}.brand span{color:#ec3d8b}.navlinks{display:flex;gap:18px;align-items:center}.navlinks a{color:var(--ink);text-decoration:none;font-weight:700;font-size:13px}.navlinks a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.pill{border:2px solid var(--ink);border-radius:99px;padding:9px 15px;background:var(--lime);font-weight:800;box-shadow:3px 3px 0 var(--ink);text-decoration:none;color:var(--ink)}
+.hero{padding:48px 0 38px;display:grid;grid-template-columns:1.12fr .88fr;gap:30px;align-items:center}.eyebrow{font:12px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em;background:var(--lime);display:inline-block;padding:8px 11px;border:2px solid var(--ink);transform:rotate(-2deg)}
+h1{font:800 clamp(48px,7vw,86px)/.92 Syne,sans-serif;letter-spacing:-.07em;margin:20px 0}.hero h1 em{font-style:normal;color:#ec3d8b;text-shadow:3px 3px 0 var(--ink)}.hero p{font-size:18px;line-height:1.55;max-width:540px}.hero-art{min-height:340px;position:relative;display:grid;place-items:center}.sticker{position:absolute;border:3px solid var(--ink);box-shadow:var(--shadow);font-weight:800;padding:12px 16px;z-index:2}.sticker.one{background:var(--lime);top:12px;left:0;transform:rotate(-8deg)}.sticker.two{background:var(--blue);right:0;bottom:28px;transform:rotate(7deg)}.orb{width:min(310px,75vw);aspect-ratio:1;border:4px solid var(--ink);border-radius:48% 52% 42% 58%;background:linear-gradient(135deg,#ff9bc6,#a78bfa 55%,#79d9ff);box-shadow:12px 12px 0 var(--ink);display:grid;place-items:center;font-size:130px;transform:rotate(-8deg)}.orb:after{content:"?!";position:absolute;font:800 46px Syne;background:var(--lime);border:3px solid var(--ink);padding:8px 14px;border-radius:50%;right:-12px;top:25px;transform:rotate(15deg)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:2px solid var(--ink);padding:13px 18px;background:var(--pink);box-shadow:4px 4px 0 var(--ink);font-weight:800;color:var(--ink);transition:.15s}.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}.btn.alt{background:var(--lime)}.btn.ghost{background:var(--paper)}
+.ticker{background:var(--lime);border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap;padding:12px 0;font:13px 'DM Mono',monospace}.ticker span{display:inline-block;animation:marquee 24s linear infinite}@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:56px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.kicker{font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.13em;color:#8b3b70}h2{font:800 clamp(30px,4vw,46px)/1 Syne,sans-serif;letter-spacing:-.05em;margin:8px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.quiz-card{background:var(--paper);border:2px solid var(--ink);box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;min-height:245px;position:relative;transition:.15s}.quiz-card:hover{transform:translateY(-4px) rotate(-.5deg)}.quiz-card .emoji{font-size:34px}.quiz-card h3{font:800 22px Syne,sans-serif;margin:14px 0 7px}.quiz-card p{color:#655a6d;line-height:1.45;margin:0 0 18px}.card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;font:11px 'DM Mono',monospace;text-transform:uppercase}.tag{background:#f9d7e8;border:1px solid var(--ink);padding:5px 8px}.arrow{font-size:22px;font-weight:800}
+.panel{border:2px solid var(--ink);box-shadow:var(--shadow);background:var(--blue);padding:25px;display:flex;justify-content:space-between;align-items:center;gap:20px}.panel h3{font:800 29px Syne;margin:8px 0}.panel p{max-width:580px;margin:0;line-height:1.5}.panel .big{font-size:64px}
+footer{background:var(--ink);color:white;padding:34px 0;margin-top:25px}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center}.foot small{font:11px 'DM Mono',monospace;color:#d4c9df}
+.modal{position:fixed;inset:0;background:#160d20d9;z-index:10;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal-box{width:min(680px,100%);max-height:92vh;overflow:auto;background:var(--paper);border:3px solid var(--ink);box-shadow:9px 9px 0 var(--pink);padding:25px;position:relative}.close{position:absolute;right:15px;top:12px;border:2px solid var(--ink);background:white;font-weight:900;width:34px;height:34px}.progress{height:12px;border:2px solid var(--ink);background:white;margin:20px 0}.progress div{height:100%;width:0;background:var(--pink);transition:.2s}.question-count{font:11px 'DM Mono';text-transform:uppercase;color:#8b3b70}.question{font:800 clamp(25px,4vw,36px)/1.1 Syne;margin:12px 0 22px}.answers{display:grid;gap:10px}.answer{border:2px solid var(--ink);background:white;padding:14px;text-align:left;font-weight:700;box-shadow:3px 3px 0 var(--ink)}.answer:hover,.answer.selected{background:var(--lime);transform:translate(-1px,-1px)}.result-score{font:800 clamp(44px,9vw,76px)/1 Syne;color:#ec3d8b;letter-spacing:-.06em}.result-card{background:#fff0f6;border:2px dashed var(--ink);padding:20px;margin:18px 0}.result-card h3{font:800 27px Syne;margin:6px 0}.result-card p{line-height:1.55}.history-item{background:white;border:1px solid var(--ink);padding:12px;margin:9px 0;display:flex;justify-content:space-between;gap:12px}.empty{padding:25px;background:#fff;border:2px dashed #b7a9c2;color:var(--muted);text-align:center}
+
+/* Temporary creator announcement */
+.creator-announcement {
+  width: min(100% - 32px, 900px);
+  margin: 16px auto 4px;
+  padding: 18px 22px;
+  background: #fff0f6;
+  border: 2px dashed #e7a0bf;
+  border-radius: 18px;
+  color: #594052;
+  box-shadow: 4px 4px 0 #f3c6d8;
+  line-height: 1.6;
+  position: relative;
+  overflow-wrap: anywhere;
+  animation: announcementIn .45s ease both;
+}
+.creator-announcement[hidden] { display: none !important; }
+.announcement-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 9px;
+}
+.announcement-title {
+  margin: 0;
+  color: #bd477b;
+  font: 800 clamp(16px, 2.5vw, 21px)/1.3 Syne, sans-serif;
+  letter-spacing: -.02em;
+}
+.announcement-close {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #ffd6e7;
+  color: #8e315e;
+  font-weight: 900;
+  line-height: 1;
+}
+.announcement-close:hover { background: var(--lime); }
+.announcement-copy { margin: 0; }
+.announcement-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 16px;
+  margin: 12px 0;
+}
+.announcement-rules p { margin: 0; }
+.announcement-coming {
+  display: inline-block;
+  max-width: 100%;
+  margin: 8px 0;
+  padding: 7px 13px;
+  border: 1px solid #20152d;
+  border-radius: 999px;
+  background: #ffd6e7;
+  color: #8e315e;
+  font-weight: 800;
+  text-align: center;
+}
+.announcement-signoff { margin: 8px 0 0; font-weight: 700; }
+.announcement-ps { margin: 7px 0 0; font-size: 13px; }
+@keyframes announcementIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 560px) {
+  .creator-announcement { width: calc(100% - 24px); margin-top: 12px; padding: 15px; }
+  .announcement-top { gap: 8px; }
+  .announcement-rules { grid-template-columns: 1fr; gap: 5px; }
+}
+
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:25px}.hero-art{min-height:260px}.orb{width:230px;font-size:100px}.grid{grid-template-columns:repeat(2,1fr)}.navlinks{gap:10px}.navlinks a{font-size:12px}}
+@media(max-width:560px){.nav{align-items:flex-start}.navlinks{display:none}.hero{padding-bottom:22px}.hero p{font-size:16px}.grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.panel{align-items:flex-start;flex-direction:column}.foot{flex-direction:column;align-items:flex-start}.modal-box{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="topbar">INDEPENDENTLY UNQUALIFIED SINCE RIGHT NOW · NO ACTUAL PSYCHOLOGY WAS HARMED</div>
+
+<aside class="creator-announcement" id="creatorAnnouncement" aria-label="Temporary announcement from the creator">
+  <div class="announcement-top">
+    <h2 class="announcement-title">💌 A VERY IMPORTANT (NOT REALLY) MESSAGE FROM THE CREATOR 🎀</h2>
+    <button class="announcement-close" id="closeAnnouncement" type="button" aria-label="Close announcement">✖</button>
+  </div>
+  <p class="announcement-copy"><strong>Hiiii, you curious little specimen! 🧪👀</strong></p>
+  <p class="announcement-copy">Welcome to <strong>THE BEHAVIOUR BUREAU</strong> 🎀 — a tiny corner of the internet created by <strong>Pranjal Vats</strong> 💗</p>
+  <p class="announcement-copy"><strong>Before you enter, a few ground rules:</strong></p>
+  <div class="announcement-rules">
+    <p>🧠 These tests are JUST FOR FUN.</p>
+    <p>🔬 Absolutely NOT scientifically approved.</p>
+    <p>😭 Your results might expose you a little too accurately.</p>
+    <p>🤡 Please don't use your certificate as a legal document, diagnosis or excuse for your behaviour.</p>
+  </div>
+  <p class="announcement-copy">📢 And most importantly, DON'T COME AFTER THE CREATOR. I simply ask questions. <strong>YOU expose yourself.</strong> 💀</p>
+  <p class="announcement-copy">Take a test. Judge yourself. Judge your friends. Send them their certificates. Start unnecessary arguments. Have a little existential crisis. ✨</p>
+  <div class="announcement-coming">🚨 NEW TESTS ARE COMING SOON!! 🚨</div>
+  <p class="announcement-copy">More chaos. More questionable questions. More personality revelations. More opportunities to get personally attacked by a website. 🫵😭</p>
+  <p class="announcement-copy"><strong>Until then, stay iconic, stay hydrated and maybe… work on yourself. 💅</strong></p>
+  <p class="announcement-signoff">With questionable intentions and unlimited curiosity,<br>Pranjal Vats 🎀<br>Creator, Chief Question-Asker &amp; Professional Instigator 🧪💗</p>
+  <p class="announcement-ps"><em>P.S. If your result says you're dramatic, please don't make a scene. 😭</em></p>
+</aside>
+
+<header class="wrap">
+  <nav class="nav">
+    <a class="brand" href="#"><span>✳</span> THE BEHAVIOUR BUREAU</a>
+    <div class="navlinks"><a href="#tests">ALL TESTS</a><a href="#daily">DAILY FILE</a><a href="#history">MY HISTORY</a></div>
+    <a class="pill" href="#tests">TAKE A TEST ↗</a>
+  </nav>
+</header>
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">FILE NO. 001 — PERSONALITY INVESTIGATION</span>
+      <h1>Your behaviour is <em>showing.</em></h1>
+      <p>Unreasonably specific personality tests for people with questionable tabs open in their brains. Answer honestly. Or don't. We are not your supervisor.</p>
+      <div class="actions"><button class="btn" id="randomBtn">SURPRISE ME ↗</button><a class="btn alt" href="#tests">BROWSE THE FILES ↓</a></div>
+    </div>
+    <div class="hero-art"><div class="sticker one">100% UNOFFICIAL</div><div class="orb">🧠</div><div class="sticker two">YOUR VIBE IS EVIDENCE</div></div>
+  </div>
+  <div class="ticker"><span>✳ OVERTHINKING IS A FULL-TIME JOB &nbsp; ✳ KINDNESS WITH TERMS AND CONDITIONS &nbsp; ✳ DELUSION: PREMIUM SUBSCRIPTION &nbsp; ✳ YOUR VIBE IS EVIDENCE &nbsp; ✳ OVERTHINKING IS A FULL-TIME JOB &nbsp; ✳ KINDNESS WITH TERMS AND CONDITIONS &nbsp; ✳ DELUSION: PREMIUM SUBSCRIPTION &nbsp; ✳ YOUR VIBE IS EVIDENCE &nbsp;</span></div>
+  <section class="wrap" id="tests">
+    <div class="section-head"><div><div class="kicker">THE TEST LIBRARY / OPEN CASES</div><h2>Choose your investigation.</h2><p>Eight questions between you and an unnecessarily accurate roast.</p></div><button class="btn ghost" id="randomBtn2">I CAN'T DECIDE ↗</button></div>
+    <div class="grid" id="quizGrid"></div>
+  </section>
+  <section class="wrap" id="daily">
+    <div class="panel"><div><div class="kicker">TODAY'S FILE · ROTATES DAILY</div><h3 id="dailyTitle">Your daily behaviour check.</h3><p id="dailyDesc">A fresh little investigation, because apparently one personality test wasn't enough.</p><div class="actions"><button class="btn" id="dailyBtn">OPEN TODAY'S FILE ↗</button></div></div><div class="big">📁</div></div>
+  </section>
+  <section class="wrap" id="history">
+    <div class="section-head"><div><div class="kicker">YOUR PERMANENT RECORD (ON THIS DEVICE)</div><h2>Previous allegations.</h2><p>Your past results. We won't tell your group chat. Unless you do.</p></div><button class="btn ghost" id="clearHistory">CLEAR FILES</button></div>
+    <div id="historyList"></div>
+  </section>
+</main>
+<footer><div class="wrap foot"><div><div class="brand" style="color:white">✳ THE BEHAVIOUR BUREAU</div><small>Questionable tests. Unquestionable entertainment.</small><br><small>A little internet project made just for fun by Pranjal Vats ✳ No deep meaning. No serious science. Just vibes.</small></div><small>NOT A DIAGNOSIS. NOT A CAREER ASSESSMENT. JUST THE INTERNET BEING THE INTERNET.</small></div></footer>
+<div class="modal" id="quizModal" role="dialog" aria-modal="true" aria-label="Personality test"><div class="modal-box"><button class="close" id="closeModal" aria-label="Close">×</button><div id="quizContent"></div></div></div>
+<script>
+const quizzes = [
+{id:'overthink',title:'The Overthinking Olympics',emoji:'🧠',category:'BRAIN AFFAIRS',desc:'One text. Seventeen interpretations. A full documentary.',questions:[
+['Someone replies “okay.” What happens next?',['Lovely. Conversation complete.','I inspect the punctuation like forensic evidence.','I ask a friend what they think. Then three more.','I start drafting a farewell speech.']],
+['You remember something embarrassing from 2018.',['That was ages ago.','I physically leave my body.','I replay it in 4K with director commentary.','I wonder if everyone involved remembers.']],
+['A friend says “we need to talk.”',['I ask what about.','My stomach files a formal complaint.','I prepare for every possible outcome.','I start mentally moving to another country.']],
+['You send a message and see “seen.”',['They will reply when they can.','Maybe I sounded weird?','I reread my message 26 times.','I consider deleting my entire existence from the app.']],
+['Plans are not confirmed yet.',['No issue.','I ask once, politely.','I create a backup plan for the backup plan.','I have already imagined the cancellation.']],
+['At 2 a.m. your brain says…',['Sleep.','Remember that odd thing you said?','Let\'s solve every unresolved mystery.','What if your whole life is a social experiment?']],
+['Someone looks at you strangely.',['Maybe they are just looking.','Was there something on my face?','I review my last five interactions.','I have reached a verdict: it is over.']],
+['Your biggest talent is…',['Keeping things simple.','Noticing tiny changes.','Connecting dots that may not exist.','Producing a feature-length crisis from a comma.']]],
+results:[['Peaceful Pigeon',25,'You have somehow retained inner peace. Suspicious, but impressive.','You let things happen. Your brain has apparently signed a non-aggression pact with reality.'],['Part-Time Detective',50,'You notice details. Some are useful. Some are a comma in a text message.','You investigate, but occasionally remember that people have lives outside your theories.'],['Chief of Imaginary Scenarios',75,'Your imagination works overtime and refuses to submit invoices.','You can create 14 possible endings before breakfast. A gift to fiction. A burden to your sleep schedule.'],['Olympic-Level Overthinker',100,'Your brain has 47 tabs open and one is playing mysterious music.','You do not simply think. You produce, direct and distribute entire imaginary situations. Please hydrate.']]},
+{id:'kindness',title:'The Kindness Audit',emoji:'💗',category:'MORAL AFFAIRS',desc:'A wholesome investigation with a suspicious amount of fine print.',questions:[
+['A stranger drops something in front of you.',['Pick it up immediately.','Help, while pretending it was no big deal.','Hope someone else notices, then feel guilty.','Help and think about it all afternoon.']],
+['Your friend is having a terrible day.',['Listen without trying to fix everything.','Arrive with snacks and a plan.','Send a ridiculous meme to make them smile.','Cancel your own plans to be there.']],
+['Someone makes a small mistake.',['No big deal.','Correct them gently.','Depends whether they were rude about it.','I defend them before they can explain.']],
+['You receive an extra treat.',['Share it.','Offer a bite, but protect the rest.','Ask who wants it.','Secretly save it for someone.']],
+['A person is left out of a conversation.',['Bring them in.','Make eye contact and create an opening.','Notice it but feel awkward.','Change the topic so they can join.']],
+['Someone thanks you for helping.',['Of course!','It was nothing.','I get shy and change the subject.','I remember this compliment for six months.']],
+['Your friend tells the same story again.',['Listen again.','Listen, with a little loving teasing.','Ask for the short version.','Let them tell it; clearly it matters.']],
+['Your kindness policy is…',['Available to all.','Kind, with boundaries.','Kindness is earned, but basic respect is free.','Soft heart, strict terms and conditions.']]],
+results:[['Certified Sunshine',25,'You are a walking warm cup of tea.','You make small things easier for people. Please remember you deserve that same kindness too.'],['Quietly Considerate',50,'You help without needing a parade.','Your kindness is practical, thoughtful and refreshingly low on announcements.'],['Kindness With Terms & Conditions',75,'You have a soft heart and a functioning boundary department.','You care, but you are not running a free 24/7 customer-support centre. Excellent policy.'],['The Human Comfort Blanket',100,'You would probably comfort a chair if someone bumped into it.','You show up, notice details and make people feel included. Keep the kindness; keep the boundaries too.']]},
+{id:'heartless',title:'How Heartless Are You?',emoji:'🖤',category:'MORAL AFFAIRS',desc:'A completely unofficial test of your fictional villain energy.',questions:[
+['A character in a film makes a terrible decision.',['I hope they learn and grow.','I yell at the screen.','I pause the film to explain why they are wrong.','I have already emotionally fired them.']],
+['Someone sends a 7-minute voice note.',['I listen when I can.','I play it at 1.5x.','I ask for the headline.','I see the duration and suddenly need a new phone.']],
+['Your last slice of pizza is under threat.',['We can split it.','I offer a tiny piece.','I negotiate aggressively.','Finders keepers. The pizza has chosen me.']],
+['A person who ignored you suddenly needs help.',['Help if I can.','Help, but remember the lesson.','Ask what happened first.','My customer-service hours are over.']],
+['A sad advert appears.',['I feel everything.','I look away.','I am moved, but also suspicious of the music.','I am here to buy groceries, not cry.']],
+['Someone apologises after being rude.',['Accept if it feels sincere.','Accept, but boundaries remain.','I need time.','The apology has been received by the committee.']],
+['A fictional villain has a tragic backstory.',['I understand them.','I sympathise, not excuse.','Good backstory. Still on trial.','The soundtrack is carrying this character.']],
+['Your emotional settings are…',['Soft by default.','Warm, but not endlessly available.','Do not disturb, with selected exceptions.','Firewall installed. Feelings require authorisation.']]],results:[['Secret Softie',25,'The black heart is decorative.','You act tough, but your emotional support system is basically a warm blanket and a sad song.'],['Selective Softness',50,'You have empathy and a very sensible door policy.','You care, but access is not unlimited. Frankly, a reasonable arrangement.'],['Emotionally On Do Not Disturb',75,'You are not heartless. You are simply not accepting walk-ins.','You prefer calm, clarity and people who communicate like adults. Revolutionary.'],['CEO of Unbothered Ltd.',100,'Your fictional villain entrance music is already playing.','You keep your cool under pressure. Just remember that being unbothered and being unavailable are not always the same thing.']]},
+{id:'drama',title:'The Drama Index',emoji:'🎭',category:'SOCIAL AFFAIRS',desc:'Do you have a life, or are you producing a limited series?',questions:[
+['Your food order is wrong.',['Politely mention it.','Check if it is close enough.','This is a personal betrayal.','I will remember this establishment.']],
+['It starts raining and you have no umbrella.',['Find shelter.','Walk faster.','Stare into the sky like a music video.','This is now my origin story.']],
+['A friend cancels plans.',['No worries, reschedule.','A little disappointed.','I had already planned the outfit.','I need a moment to process this season finale.']],
+['You trip in public.',['Keep walking.','Laugh it off.','Look around to see who witnessed it.','I have moved to a new identity.']],
+['A minor inconvenience happens.',['Solve it.','Complain for 30 seconds.','Tell the group chat.','There will be a press conference.']],
+['Your life had a soundtrack today.',['Soft background jazz.','Upbeat pop.','Dramatic orchestral score.','The final 40 seconds of a tragic film.']],
+['Someone says “calm down.”',['I am calm.','That was not helpful.','Now I am less calm.','Congratulations, you unlocked the director’s cut.']],
+['Your personal genre is…',['Slice of life.','Comedy.','Romantic comedy with plot twists.','High-budget emotional drama.']]],
+results:[['Low-Budget Peace',25,'A quiet, stable production.','Your life is not short on events, but you refuse to give every inconvenience a speaking role.'],['The Sitcom Lead',50,'Funny, expressive and occasionally betrayed by a printer.','You bring personality to the everyday. Your friends probably have stories.'],['Main Character Energy',75,'The lighting changes when you enter a room.','You experience life with excellent narration and a suspicious number of plot twists.'],['The Entire Theatre',100,'Even your minor inconveniences have a three-act structure.','You do not have bad days. You have season finales. Please thank the cast and crew.']]},
+{id:'delulu',title:'The Delulu Detector',emoji:'🔮',category:'BRAIN AFFAIRS',desc:'A gentle audit of imagination doing unpaid overtime.',questions:[
+['Someone remembers your coffee order.',['Thoughtful of them.','They have a good memory.','Maybe we are best friends now.','I have named our future café.']],
+['Your favourite song plays in public.',['Nice coincidence.','Instant mood boost.','This is clearly my entrance music.','The universe has excellent timing.']],
+['A stranger smiles at you.',['Smile back.','They seem friendly.','We have a beautiful connection.','I will remember this moment in my memoir.']],
+['You see repeating numbers.',['Numbers do that.','Interesting coincidence.','A tiny sign, perhaps.','The universe has sent a calendar invite.']],
+['A plan works out perfectly.',['Good planning.','Lucky day.','Things are aligning.','The writers are finally listening.']],
+['You make eye contact twice.',['Nothing to report.','Maybe familiar faces.','A subplot is developing.','I have selected the wedding playlist.']],
+['Your imagination is…',['Mostly practical.','A fun little escape.','An independent film studio.','A cinematic universe with 12 spin-offs.']],
+['Your motto is…',['Evidence first.','Hope for the best.','Manifest, then make a plan.','Reality is merely one possible draft.']]],
+results:[['Grounded Citizen',25,'You and reality are on speaking terms.','You enjoy a little fantasy but keep your feet on the ground. Sensible. Almost suspiciously sensible.'],['Hopeful Romantic',50,'You leave room for magic, but keep the receipts.','You can imagine lovely possibilities without immediately booking the venue. Growth.'],['Licensed Daydreamer',75,'Your imagination has excellent production value.','You see possibilities everywhere. Just remember: a coincidence is not a signed contract.'],['Chief Delulu Officer',100,'Reality called. You sent it to voicemail.','Your imagination is a premium streaming service. Delightful, creative and occasionally in need of a fact-check.']] }
+];
+let current=null,answers=[],qIndex=0,lastRecord=null;
+const $=s=>document.querySelector(s);
+function renderGrid(){ $('#quizGrid').innerHTML=quizzes.map(q=>`<article class="quiz-card"><div class="emoji">${q.emoji}</div><h3>${q.title}</h3><p>${q.desc}</p><div class="card-bottom"><span class="tag">${q.category}</span><button class="arrow" aria-label="Start ${q.title}" onclick="startQuiz('${q.id}')">↗</button></div></article>`).join('');}
+function dailyQuiz(){let day=Math.floor(Date.now()/86400000);return quizzes[day%quizzes.length]}
+function setupDaily(){let q=dailyQuiz();$('#dailyTitle').textContent=q.title;$('#dailyDesc').textContent=q.desc;$('#dailyBtn').onclick=()=>startQuiz(q.id)}
+function startQuiz(id){current=quizzes.find(q=>q.id===id);answers=[];qIndex=0;$('#quizModal').classList.add('open');renderQuestion()}
+function renderQuestion(){let q=current.questions[qIndex];$('#quizContent').innerHTML=`<div class="kicker">${current.category} / ${current.title}</div><div class="progress"><div style="width:${qIndex/current.questions.length*100}%"></div></div><div class="question-count">QUESTION ${qIndex+1} OF ${current.questions.length}</div><div class="question">${q[0]}</div><div class="answers">${q[1].map((a,i)=>`<button class="answer" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div><p style="font:11px 'DM Mono';color:#756b7e;margin-top:20px">SELECT YOUR MOST HONEST ANSWER. THE BUREAU CAN TELL WHEN YOU LIE. (IT CANNOT.)</p>`}
+function chooseAnswer(i){answers.push(i);qIndex++;if(qIndex<current.questions.length)renderQuestion();else showResult()}
+function showResult(){let score=Math.round(answers.reduce((a,b)=>a+b,0)/(answers.length*3)*100);let band=Math.min(3,Math.floor(score/25));let r=current.results[band];let record={id:current.id,title:current.title,emoji:current.emoji,score,band:r[0],headline:r[2],description:r[3],date:new Date().toLocaleDateString(),recipientName:''};lastRecord=record;saveRecord(record);$('#quizContent').innerHTML=`<div class="kicker">CASE CLOSED · ${current.category}</div><div class="question-count">YOUR OFFICIAL, EXTREMELY UNOFFICIAL RESULT</div><div class="result-score">${score}%</div><div class="result-card" id="shareCard"><div style="font:11px 'DM Mono';letter-spacing:.1em">THE BEHAVIOUR BUREAU ✳</div><div style="font-size:38px;margin:12px 0">${current.emoji}</div><h3>${r[0]}</h3><strong>${r[2]}</strong><p>${r[3]}</p><div style="font:10px 'DM Mono';margin-top:18px">FILED UNDER: ${current.title.toUpperCase()}</div></div><label for="certificateName" style="display:block;font-weight:800;margin:18px 0 7px">WHO IS THIS CERTIFICATE FOR?</label><input id="certificateName" type="text" maxlength="48" autocomplete="name" placeholder="Enter a name (e.g. Alex)" style="width:100%;padding:13px;border:2px solid var(--ink);background:white;font:inherit;box-shadow:3px 3px 0 var(--ink)" oninput="updateCertificateName(this.value)"><p style="font:11px 'DM Mono';color:#756b7e;margin:8px 0 0">You can enter your own name or customise it for a friend before downloading.</p><div class="actions"><button class="btn" onclick="downloadCertificate()">DOWNLOAD CERTIFICATE ↓</button><button class="btn alt" onclick="shareCertificate()">SHARE CERTIFICATE ↗</button><button class="btn ghost" onclick="shareResult()">SHARE RESULT</button><button class="btn ghost" onclick="closeAndBrowse()">MORE TESTS</button></div><p style="font:11px 'DM Mono';color:#756b7e">Scores are playful quiz outcomes, not psychological measurements.</p>`}
+function saveRecord(r){let h=JSON.parse(localStorage.getItem('bb-history')||'[]');h.unshift(r);localStorage.setItem('bb-history',JSON.stringify(h.slice(0,30)));renderHistory()}
+function renderHistory(){let h=JSON.parse(localStorage.getItem('bb-history')||'[]');$('#historyList').innerHTML=h.length?h.map((r,i)=>`<div class="history-item"><div><strong>${r.emoji} ${r.title}</strong><br><small>${r.band} · ${r.date}</small></div><strong>${r.score}%</strong></div>`).join(''):'<div class="empty">No files yet. Your record is suspiciously clean.<br>Take a test. Give us something to work with.</div>'}
+function shareText(){let r=JSON.parse(localStorage.getItem('bb-history')||'[]')[0];return `THE BEHAVIOUR BUREAU ✳\n${r.title}\nMy result: ${r.band} (${r.score}%)\n${r.headline}\nTake a test and compare with me!`}
+async function shareResult(){let text=shareText();if(navigator.share){try{await navigator.share({title:'My Behaviour Bureau result',text})}catch(e){}}else{await navigator.clipboard?.writeText(text);alert('Result copied. Paste it into your group chat and let the arguments begin.');}}
+async function copyResult(){try{await navigator.clipboard.writeText(shareText());alert('Copied. Go cause a group-chat incident.')}catch(e){alert(shareText())}}
+function updateCertificateName(value){if(!lastRecord)return;lastRecord.recipientName=String(value||'').trim().slice(0,48)}
+
+function certificateCanvas(r){
+  const canvas=document.createElement('canvas');
+  canvas.width=1600; canvas.height=1050;
+  const c=canvas.getContext('2d');
+
+  c.fillStyle='#f7eaff'; c.fillRect(0,0,1600,1050);
+  for(let y=20;y<1050;y+=34){
+    for(let x=20;x<1600;x+=34){
+      c.fillStyle='#d7b9ef'; c.beginPath(); c.arc(x,y,2,0,Math.PI*2); c.fill();
+    }
+  }
+
+  c.fillStyle='#fff9ef'; c.fillRect(75,75,1450,900);
+  c.strokeStyle='#20152d'; c.lineWidth=8; c.strokeRect(75,75,1450,900);
+  c.strokeStyle='#ff5da2'; c.lineWidth=5; c.setLineDash([15,12]);
+  c.strokeRect(105,105,1390,840); c.setLineDash([]);
+
+  c.textAlign='center'; c.textBaseline='middle';
+  c.fillStyle='#20152d';
+  c.font='bold 34px Arial';
+  c.fillText('✳ THE BEHAVIOUR BUREAU ✳',800,160);
+
+  c.fillStyle='#8b3b70'; c.font='bold 21px monospace';
+  c.fillText('OFFICIAL-ISH DOCUMENT · FILED FOR ENTERTAINMENT PURPOSES',800,208);
+
+  c.fillStyle='#20152d';
+  drawFittedText(c,'CERTIFICATE OF PERSONALITY',800,292,1280,64,42,'bold','Arial');
+
+  c.font='92px Arial'; c.fillText(r.emoji||'✳',800,382);
+
+  c.fillStyle='#756b7e'; c.font='bold 19px monospace';
+  c.fillText('PROUDLY PRESENTED TO',800,444);
+  c.fillStyle='#20152d';
+  drawFittedText(c,r.recipientName||'THE MYSTERY SUBJECT',800,485,1260,42,25,'bold','Arial');
+
+  c.fillStyle='#ec3d8b';
+  drawFittedText(c,r.band||'Personality under review',800,560,1260,70,39,'bold','Arial');
+
+  c.fillStyle='#20152d';
+  drawWrappedInBox(c,r.headline||'',800,630,1240,32,2,27,'bold','Arial');
+
+  c.fillStyle='#51465a';
+  drawWrappedInBox(c,r.description||'',800,720,1200,28,3,21,'normal','Arial');
+
+  c.fillStyle='#20152d'; c.font='bold 22px monospace';
+  drawFittedText(c,'TEST: '+(r.title||'').toUpperCase(),800,830,1280,22,15,'bold','monospace');
+
+  c.font='20px monospace';
+  drawFittedText(c,'BUREAU SCORE: '+r.score+'%     DATE: '+(r.date||new Date().toLocaleDateString()),800,875,1280,20,14,'normal','monospace');
+
+  c.fillStyle='#8b3b70'; c.font='17px monospace';
+  c.fillText('NOT A DIAGNOSIS. NOT SCIENCE. JUST VIBES.',800,920);
+  return canvas;
+}
+
+function drawFittedText(c,text,x,y,maxWidth,startSize,minSize,weight,family){
+  let size=startSize;
+  c.textAlign='center'; c.textBaseline='middle';
+  while(size>minSize){
+    c.font=`${weight} ${size}px ${family}`;
+    if(c.measureText(String(text)).width<=maxWidth) break;
+    size-=2;
+  }
+  c.font=`${weight} ${size}px ${family}`;
+  let value=String(text);
+  while(c.measureText(value).width>maxWidth && value.length>4){
+    value=value.slice(0,-2).trimEnd();
+  }
+  if(value!==String(text)) value=value.replace(/[.,;:!?-]?$/,'')+'…';
+  c.fillText(value,x,y);
+}
+
+function drawWrappedInBox(c,text,x,topY,maxWidth,lineHeight,maxLines,startSize,weight,family){
+  const words=String(text).trim().split(/\s+/).filter(Boolean);
+  if(!words.length) return;
+  let size=startSize, lines=[];
+  const buildLines=()=>{
+    lines=[]; let line='';
+    c.font=`${weight} ${size}px ${family}`;
+    for(const word of words){
+      const test=line?line+' '+word:word;
+      if(c.measureText(test).width>maxWidth && line){
+        lines.push(line); line=word;
+      } else line=test;
+    }
+    if(line) lines.push(line);
+  };
+  buildLines();
+  while((lines.length>maxLines || lines.some(line=>c.measureText(line).width>maxWidth)) && size>17){
+    size-=1; buildLines();
+  }
+  if(lines.length>maxLines){
+    lines=lines.slice(0,maxLines);
+    let last=lines[maxLines-1];
+    while(c.measureText(last+'…').width>maxWidth && last.length>3) last=last.slice(0,-2).trimEnd();
+    lines[maxLines-1]=last.replace(/[.,;:!?-]?$/,'')+'…';
+  }
+  c.font=`${weight} ${size}px ${family}`;
+  c.textAlign='center'; c.textBaseline='middle';
+  const totalHeight=(lines.length-1)*lineHeight;
+  const firstY=topY+(lineHeight-totalHeight)/2;
+  lines.forEach((line,i)=>c.fillText(line,x,firstY+i*lineHeight));
+}
+function getCertificateRecord(){return lastRecord||JSON.parse(localStorage.getItem('bb-history')||'[]')[0]}
+function downloadCertificate(){const r=getCertificateRecord();if(!r){alert('Take a test first. The Bureau cannot certify an empty file.');return}const canvas=certificateCanvas(r);const a=document.createElement('a');const safeName=(r.recipientName||'certificate').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'certificate';a.download='behaviour-bureau-'+safeName+'.png';a.href=canvas.toDataURL('image/png');a.click()}
+async function shareCertificate(){const r=getCertificateRecord();if(!r){alert('Take a test first. The Bureau cannot certify an empty file.');return}const canvas=certificateCanvas(r);canvas.toBlob(async blob=>{if(!blob){downloadCertificate();return}const safeName=(r.recipientName||'certificate').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'certificate';const file=new File([blob],'behaviour-bureau-'+safeName+'.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My Behaviour Bureau certificate',text:'My officially unofficial personality certificate ✳'})}else{downloadCertificate();if(navigator.share)await navigator.share({title:'My Behaviour Bureau result',text:shareText()});else alert('Your certificate has been downloaded. Attach the PNG to your favourite group chat!')}}catch(e){if(e.name!=='AbortError')downloadCertificate()}},'image/png')}
+function closeAndBrowse(){$('#quizModal').classList.remove('open');document.querySelector('#tests').scrollIntoView({behavior:'smooth'})}
+function randomTest(){startQuiz(quizzes[Math.floor(Math.random()*quizzes.length)].id)}
+$('#randomBtn').onclick=randomTest;$('#randomBtn2').onclick=randomTest;$('#closeModal').onclick=()=>$('#quizModal').classList.remove('open');$('#quizModal').addEventListener('click',e=>{if(e.target.id==='quizModal')$('#quizModal').classList.remove('open')});$('#clearHistory').onclick=()=>{if(confirm('Delete your saved results from this device?')){localStorage.removeItem('bb-history');renderHistory()}};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#quizModal').classList.remove('open')});
+
+const creatorAnnouncement=$('#creatorAnnouncement');
+const closeAnnouncement=$('#closeAnnouncement');
+function dismissCreatorAnnouncement(){
+  if(creatorAnnouncement) creatorAnnouncement.hidden=true;
+}
+if(closeAnnouncement) closeAnnouncement.addEventListener('click',dismissCreatorAnnouncement);
+// This is a one-time welcome note for each page visit; it closes automatically.
+if(creatorAnnouncement) window.setTimeout(dismissCreatorAnnouncement,12000);
+
+renderGrid();setupDaily();renderHistory();
+</script>
+</body>
+</html>
